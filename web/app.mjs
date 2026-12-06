@@ -124,7 +124,10 @@ function renderSaved() {
     );
 }
 function initMap() {
-  if (!globalThis.L) return;
+  if (!globalThis.L) {
+    $("#map").textContent = "The map could not load. You can still browse locations and open the filming statements.";
+    return;
+  }
   state.map = L.map("map", { scrollWheelZoom: false }).setView(
     [49.2608, -123.1139],
     10,
@@ -154,6 +157,7 @@ function mapPlaces(records) {
       state.place = p.id;
       state.shown = 40;
       render();
+      $("#catalogue-heading").focus();
     };
     popup.append(b);
     const m = L.circleMarker([p.lat, p.lon], {
@@ -166,19 +170,30 @@ function mapPlaces(records) {
     })
       .addTo(state.map)
       .bindPopup(popup);
+    m.placeId = p.id;
     state.markers.push(m);
   }
 }
-function focusMap(record) {
-  state.map?.setView(
-    [record.lat, record.lon],
-    record.precision === "venue" ? 15 : 11,
-  );
-  const card = document.querySelector(`[data-id="${record.id}"]`);
-  card?.classList.add("selected");
+function focusMap(record, button) {
+  const card = button.closest(".card");
+  $(".card.selected")?.classList.remove("selected");
+  card.classList.add("selected");
+  state.map.setView([record.lat, record.lon], record.precision === "venue" ? 15 : 11, { animate: false });
+  state.markers.find((marker) => marker.placeId === record.place_id)?.openPopup();
+  const back = $("#back-to-record");
+  back.hidden = false;
+  back.textContent = "Back to " + record.title;
+  back.onclick = () => {
+    button.focus();
+    card.scrollIntoView({ block: "center" });
+  };
+  back.focus({ preventScroll: true });
+  back.scrollIntoView({ block: "start" });
 }
 function render() {
   if (!state.catalogue) return;
+  $("#back-to-record").hidden = true;
+  $("#back-to-record").onclick = null;
   const data = active();
   $("#production-count").textContent = new Set(data.map((r) => r.work_id)).size;
   $("#place-count").textContent = new Set(data.map((r) => r.place_id)).size;
@@ -234,7 +249,8 @@ function render() {
       details = el("button", "Film details", "secondary"),
       saved = state.saved.some((p) => p.id === r.id),
       save = el("button", saved ? "Saved" : "Save location");
-    map.onclick = () => focusMap(r);
+    map.disabled = !state.map;
+    map.onclick = () => focusMap(r, map);
     details.onclick = () => showDetails(r);
     save.disabled = saved;
     save.onclick = () => {
@@ -255,6 +271,10 @@ function render() {
       persist();
     };
     actions.append(map, details, save, link("Filming statement", r.source_url), link("Pictures of this place", "https://coolcode.ca/commonslens/?" + new URLSearchParams({lat:r.lat,lon:r.lon})));
+    if ($("#region").value !== "custom") {
+      const params = new URLSearchParams({ region: $("#region").value, record: r.id });
+      actions.append(link("Link to this location", "./?" + params));
+    }
     card.append(actions);
     target.append(card);
   }
@@ -471,7 +491,6 @@ $("#place-form").onsubmit = async (e) => {
   }
 };
 async function explorePlace(qid, label) {
-  state.regionRequest++;
   const request = ++state.liveRequest;
   status(
     `Looking up filming statements for ${label}. This can take a few moments…`,
@@ -501,6 +520,7 @@ async function explorePlace(qid, label) {
       $("#region").add(option);
     }
     option.textContent = label + " (live)";
+    state.regionRequest++;
     $("#region").value = "custom";
     $("#place-options").replaceChildren();
     resetFilters();
@@ -570,7 +590,24 @@ async function init() {
     $("#coverage").textContent =
       `${data.regions.length} geographic collections are checked. Counts in the selector show productions, and zero means no matching Wikidata statements were found in that capture. Each regional file loads only when selected.`;
     initMap();
+    const params = new URLSearchParams(location.search);
+    const region = params.get("region");
+    if (data.regions.some((r) => r.id === region)) $("#region").value = region;
     await loadRegion($("#region").value);
+    if (!params.has("record") || $("#region").value !== region) return;
+    if (data.schema === "screenplaces.v2" && !state.loaded.has(region)) return;
+    const record = rows().find((r) => r.id === params.get("record"));
+    if (!record) {
+      status("This record is missing from the current collection. Try searching by production or place.", true);
+      return;
+    }
+    state.place = record.place_id;
+    $("#query").value = record.title;
+    state.shown = Math.max(40, active().indexOf(record) + 1);
+    render();
+    const card = Array.from(document.querySelectorAll(".card")).find((c) => c.dataset.id === record.id);
+    if (card && state.map) focusMap(record, card.querySelector("button"));
+    else card?.scrollIntoView();
   } catch (e) {
     status(`Could not load the catalogue: ${e.message}`, true);
   }

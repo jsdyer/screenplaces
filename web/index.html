@@ -29,7 +29,7 @@
           </p>
         </div>
         <div class="hero-note">
-          The location matters.<br />So does the precision.
+          Choose a production.<br />See where it was filmed.
         </div>
       </section>
       <section class="controls" aria-label="Explore filming locations">
@@ -101,7 +101,7 @@
       <div class="workspace">
         <section>
           <div class="section-heading">
-            <h2>Explore the catalogue</h2>
+            <h2 id="catalogue-heading" tabindex="-1">Explore the catalogue</h2>
             <span id="count" class="badge"></span>
           </div>
           <p id="place-filter" class="muted" hidden></p>
@@ -111,6 +111,7 @@
           </button>
         </section>
         <aside class="map-column">
+          <button id="back-to-record" hidden></button>
           <div id="map" role="region" aria-label="Filming-location map"></div>
           <div class="legend">
             <span class="key venue"></span>Recorded venue/site

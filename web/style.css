@@ -580,3 +580,5 @@ details {
     display: none;
   }
 }
+
+#back-to-record { max-width: 100%; overflow-wrap: anywhere; margin-bottom: .5rem; scroll-margin-top: .75rem; }
