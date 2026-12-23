@@ -59,7 +59,7 @@ Review the snapshot diff and commit the source configuration and snapshot togeth
 
 GitHub Actions **Browser tool · Check and publish** checks every main push/PR and deploys successful main builds using Pages. Normal builds are offline. The same workflow refreshes source data each Thursday at 09:30 UTC; manually select **Run workflow → refresh: true** to refresh now. A refresh commits only the validated manifest and regional captures, tests the application, then deploys it in the same run because commits made with GITHUB_TOKEN do not start another workflow.
 
-The separate `schedule-guard.yml` allowlists this collector and itself. It is inactivity protection, not proof of source freshness. Watchdog integration should dispatch `pages.yml` with `{"refresh":true}` and probe `/screenplaces/data/catalogue.json` → `fetched_at`; a 10-day tolerance accommodates the weekly schedule. This round's shared inventory changes are coordinated by the parent integration task.
+The separate `schedule-guard.yml` allowlists this collector and itself. The guard handles inactivity. The [VPS watchdog](https://github.com/jsdyer/jsdyer.github.io/tree/main/services/refresh-watchdog) can dispatch `pages.yml` with `{"refresh":"true"}`. It checks `fetched_at` in `/screenplaces/data/catalogue.json` with a 10-day tolerance for the weekly schedule.
 
 A failing collection does not advance `fetched_at` or deploy a replacement. Pages remains on its previous successful build. Configure Settings → Pages → GitHub Actions. The canonical path is `/screenplaces/`; no CNAME is used.
 
@@ -69,4 +69,4 @@ Python 3.12+ and Node 24+; no frontend package installation. `dist/` is generate
 
 ## Integration scope
 
-This implementation only changes the new Screen Places repository. `tool.json` is ready for catalogue import. The shared Worker module needs the reviewed handler inserted and deployed, while hub/README/sitemap/watchdog registration is tracked by the release owner.
+The CoolCode hub lists Screen Places in its catalogue and watchdog registry. The [shared Worker](https://github.com/jsdyer/jsdyer.github.io/tree/main/services/cloudflare-visitor) includes the film-detail handler. When changing it, follow the gateway instructions in `services/README.md` and verify the deployed route.
