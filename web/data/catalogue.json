@@ -1,6 +1,6 @@
 {
   "schema": "screenplaces.v2",
-  "fetched_at": "2026-12-17T15:58:26.367159Z",
+  "fetched_at": "2026-12-24T11:36:48.678210Z",
   "source": "Wikidata P915 (filming location), P625 (coordinates), P577 (earliest listed release date)",
   "licence": "CC0",
   "regions": [
@@ -22,7 +22,7 @@
       "records": 674,
       "productions": 626,
       "places": 27,
-      "records_url": "./data/regions/vancouver-061f0fb32130.json"
+      "records_url": "./data/regions/vancouver-01c16002db8d.json"
     },
     {
       "id": "victoria",
@@ -42,7 +42,7 @@
       "records": 7,
       "productions": 7,
       "places": 1,
-      "records_url": "./data/regions/victoria-c35ce57cd0ae.json"
+      "records_url": "./data/regions/victoria-7e77201d6def.json"
     },
     {
       "id": "nanaimo",
@@ -62,7 +62,7 @@
       "records": 1,
       "productions": 1,
       "places": 1,
-      "records_url": "./data/regions/nanaimo-fe2a6a67a9a3.json"
+      "records_url": "./data/regions/nanaimo-9aa4933b262a.json"
     },
     {
       "id": "sea-to-sky",
@@ -82,7 +82,7 @@
       "records": 3,
       "productions": 3,
       "places": 2,
-      "records_url": "./data/regions/sea-to-sky-19d93f8bbc98.json"
+      "records_url": "./data/regions/sea-to-sky-bc43d44cff4d.json"
     },
     {
       "id": "okanagan",
@@ -102,7 +102,7 @@
       "records": 4,
       "productions": 3,
       "places": 3,
-      "records_url": "./data/regions/okanagan-c56d45705e56.json"
+      "records_url": "./data/regions/okanagan-9675faf11043.json"
     },
     {
       "id": "halifax",
@@ -122,7 +122,7 @@
       "records": 9,
       "productions": 9,
       "places": 2,
-      "records_url": "./data/regions/halifax-699a5bf1cbe5.json"
+      "records_url": "./data/regions/halifax-b4b6929bcb6f.json"
     },
     {
       "id": "south-shore",
@@ -142,7 +142,7 @@
       "records": 3,
       "productions": 2,
       "places": 3,
-      "records_url": "./data/regions/south-shore-99e51ede36ec.json"
+      "records_url": "./data/regions/south-shore-be86a48efa20.json"
     },
     {
       "id": "truro",
@@ -163,7 +163,7 @@
       "records": 0,
       "productions": 0,
       "places": 0,
-      "records_url": "./data/regions/truro-ec0a51d2832e.json"
+      "records_url": "./data/regions/truro-9eaa180ca734.json"
     },
     {
       "id": "cape-breton",
@@ -183,7 +183,7 @@
       "records": 1,
       "productions": 1,
       "places": 1,
-      "records_url": "./data/regions/cape-breton-94da09466b21.json"
+      "records_url": "./data/regions/cape-breton-ad21e6397caf.json"
     },
     {
       "id": "pei",
@@ -204,7 +204,7 @@
       "records": 0,
       "productions": 0,
       "places": 0,
-      "records_url": "./data/regions/pei-5442fbdc2518.json"
+      "records_url": "./data/regions/pei-cf788e0cefe3.json"
     },
     {
       "id": "saint-john",
@@ -224,7 +224,7 @@
       "records": 3,
       "productions": 3,
       "places": 1,
-      "records_url": "./data/regions/saint-john-8fe445c249ef.json"
+      "records_url": "./data/regions/saint-john-3beef3a4620d.json"
     },
     {
       "id": "fredericton",
@@ -245,7 +245,7 @@
       "records": 0,
       "productions": 0,
       "places": 0,
-      "records_url": "./data/regions/fredericton-739e31290567.json"
+      "records_url": "./data/regions/fredericton-aa654d647061.json"
     },
     {
       "id": "st-johns",
@@ -265,7 +265,7 @@
       "records": 5,
       "productions": 5,
       "places": 2,
-      "records_url": "./data/regions/st-johns-744d585e7852.json"
+      "records_url": "./data/regions/st-johns-8ebe5072dea1.json"
     },
     {
       "id": "toronto",
@@ -285,7 +285,7 @@
       "records": 545,
       "productions": 496,
       "places": 51,
-      "records_url": "./data/regions/toronto-953ead480ac9.json"
+      "records_url": "./data/regions/toronto-ebd1eaf04f6e.json"
     },
     {
       "id": "montreal",
@@ -305,7 +305,7 @@
       "records": 470,
       "productions": 445,
       "places": 35,
-      "records_url": "./data/regions/montreal-4fa72635cbe3.json"
+      "records_url": "./data/regions/montreal-4171a8dbc53b.json"
     },
     {
       "id": "quebec-city",
@@ -325,7 +325,7 @@
       "records": 24,
       "productions": 20,
       "places": 10,
-      "records_url": "./data/regions/quebec-city-4676727709b8.json"
+      "records_url": "./data/regions/quebec-city-4bae220d4f88.json"
     },
     {
       "id": "ottawa",
@@ -345,7 +345,7 @@
       "records": 40,
       "productions": 37,
       "places": 6,
-      "records_url": "./data/regions/ottawa-ab391378a2a3.json"
+      "records_url": "./data/regions/ottawa-16e2646a23a6.json"
     },
     {
       "id": "winnipeg",
@@ -365,7 +365,7 @@
       "records": 28,
       "productions": 26,
       "places": 4,
-      "records_url": "./data/regions/winnipeg-f9f47c80b46f.json"
+      "records_url": "./data/regions/winnipeg-539a54977ae0.json"
     },
     {
       "id": "calgary",
@@ -385,7 +385,7 @@
       "records": 24,
       "productions": 24,
       "places": 2,
-      "records_url": "./data/regions/calgary-193a70e81ea5.json"
+      "records_url": "./data/regions/calgary-8945893ef609.json"
     },
     {
       "id": "edmonton",
@@ -405,7 +405,7 @@
       "records": 12,
       "productions": 12,
       "places": 3,
-      "records_url": "./data/regions/edmonton-92c821967153.json"
+      "records_url": "./data/regions/edmonton-2ebd6604ba06.json"
     }
   ],
   "total_records": 1853
